@@ -38,7 +38,7 @@ public void UpDown() {
   if(Y > .4) {
     Y = .4;
   }
-  vertiPivot.set(.29);
+  vertiPivot.set(Y);
 }
 public void LeftRight() {
   if (RobotContainer.controller.getRightBumper() == true) {

@@ -14,6 +14,7 @@ public class Shooter extends SubsystemBase {
   public PWMSparkMax spinner2;
   Timer timer = new Timer();
   public Shooter() { 
+    
     spinner = new PWMSparkMax(0);
     spinner2 = new PWMSparkMax(1);
   }

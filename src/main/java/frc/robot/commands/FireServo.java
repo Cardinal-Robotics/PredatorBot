@@ -25,12 +25,14 @@ public class FireServo extends Command {
     if (RobotContainer.controller.getRawButton(7) == true) {
     RobotContainer.m_fire.fire();
     }
+    if (RobotContainer.controller.getRawButton(8) == true) {
+    RobotContainer.m_fire.reload();
+    }
   }
   // Called once the command ends or is interrupted.
   @Override
   public void end(boolean interrupted) {
 
-    RobotContainer.m_fire.reload();
   }
 
   // Returns true when the command should end.
