@@ -10,37 +10,38 @@ import frc.robot.RobotContainer;
 import frc.robot.subsystems.Turret;
 
 public class MoveUpDown extends Command {
-  /** Creates a new Up. */
-  public MoveUpDown(Turret turret) {
-    // Use addRequirements() here to declare subsystem dependencies.
-    addRequirements(RobotContainer.m_turret);
-  }
+    /** Creates a new Up. */
+    public MoveUpDown(Turret turret) {
+        // Use addRequirements() here to declare subsystem dependencies.
+        addRequirements(RobotContainer.m_turret);
+    }
 
-  // Called when the command is initially scheduled.
-  @Override
-  public void initialize() {
-  }
+    // Called when the command is initially scheduled.
+    @Override
+    public void initialize() {
+    }
 
-  // Called every time the scheduler runs while the command is scheduled.
-  @Override
-  public void execute() {
-    if (RobotContainer.controller.getRawButton(10) == true || 
-        RobotContainer.controller.getRawButton(9) == true) {
-          RobotContainer.m_turret.UpDown();
-  } else 
-    if (RobotContainer.controller.getRightBumper() == true ||
-        RobotContainer.controller.getLeftBumper() == true) {
-          RobotContainer.m_turret.LeftRight();
-             } 
-    SmartDashboard.putNumber("Ynum", RobotContainer.m_turret.Y);
-  }
-  // Called once the command ends or is interrupted.
-  @Override
-  public void end(boolean interrupted) {}
+    // Called every time the scheduler runs while the command is scheduled.
+    @Override
+    public void execute() {
+        if (RobotContainer.controller.getRawButton(10) == true ||
+                RobotContainer.controller.getRawButton(9) == true) {
+            RobotContainer.m_turret.UpDown();
+        } else if (RobotContainer.controller.getRightBumper() == true ||
+                RobotContainer.controller.getLeftBumper() == true) {
+            RobotContainer.m_turret.LeftRight();
+        }
+        SmartDashboard.putNumber("Ynum", RobotContainer.m_turret.Y);
+    }
 
-  // Returns true when the command should end.
-  @Override
-  public boolean isFinished() {
-    return false;
-  }
+    // Called once the command ends or is interrupted.
+    @Override
+    public void end(boolean interrupted) {
+    }
+
+    // Returns true when the command should end.
+    @Override
+    public boolean isFinished() {
+        return false;
+    }
 }

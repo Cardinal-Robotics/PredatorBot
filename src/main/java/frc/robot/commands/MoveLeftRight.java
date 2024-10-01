@@ -9,30 +9,31 @@ import frc.robot.RobotContainer;
 import frc.robot.subsystems.Turret;
 
 public class MoveLeftRight extends Command {
-  /** Creates a new MoveLeftRight. */
-  public MoveLeftRight(Turret turret) {
-    // Use addRequirements() here to declare subsystem dependencies.
-  }
+    /** Creates a new MoveLeftRight. */
+    public MoveLeftRight(Turret turret) {
+        // Use addRequirements() here to declare subsystem dependencies.
+    }
 
-  // Called when the command is initially scheduled.
-  @Override
-  public void initialize() {
+    // Called when the command is initially scheduled.
+    @Override
+    public void initialize() {
 
-  }
+    }
 
-  // Called every time the scheduler runs while the command is scheduled.
-  @Override
-  public void execute() {
-    RobotContainer.m_turret.LeftRight();
-  }
+    // Called every time the scheduler runs while the command is scheduled.
+    @Override
+    public void execute() {
+        RobotContainer.m_turret.LeftRight();
+    }
 
-  // Called once the command ends or is interrupted.
-  @Override
-  public void end(boolean interrupted) {}
+    // Called once the command ends or is interrupted.
+    @Override
+    public void end(boolean interrupted) {
+    }
 
-  // Returns true when the command should end.
-  @Override
-  public boolean isFinished() {
-    return false;
-  }
+    // Returns true when the command should end.
+    @Override
+    public boolean isFinished() {
+        return false;
+    }
 }

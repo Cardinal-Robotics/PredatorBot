@@ -7,15 +7,17 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class AprilTagSubsystem extends SubsystemBase {
-  /** Creates a new AprilTagSubsystem. */
-  public AprilTagSubsystem() {}
-
-      public void position() {
-      
+    /** Creates a new AprilTagSubsystem. */
+    public AprilTagSubsystem() {
     }
-  @Override
-  public void periodic() {
 
-    // This method will be called once per scheduler run
-  }
+    public void position() {
+
+    }
+
+    @Override
+    public void periodic() {
+
+        // This method will be called once per scheduler run
+    }
 }

@@ -9,30 +9,31 @@ import frc.robot.RobotContainer;
 import frc.robot.subsystems.Shooter;
 
 public class Shooty extends Command {
-  /** Creates a new Shoot. */
-  public Shooty(Shooter shooter) {
-    // Use addRequirements() here to declare subsystem dependencies.
-  }
+    /** Creates a new Shoot. */
+    public Shooty(Shooter shooter) {
+        // Use addRequirements() here to declare subsystem dependencies.
+    }
 
-  // Called when the command is initially scheduled.
-  @Override
-  public void initialize() {}
+    // Called when the command is initially scheduled.
+    @Override
+    public void initialize() {
+    }
 
-  // Called every time the scheduler runs while the command is scheduled.
-  @Override
-  public void execute() {
-    RobotContainer.m_shooter.Shoot(-1);
-  }
+    // Called every time the scheduler runs while the command is scheduled.
+    @Override
+    public void execute() {
+        RobotContainer.m_shooter.Shoot(-1);
+    }
 
-  // Called once the command ends or is interrupted.
-  @Override
-  public void end(boolean interrupted) {
-    RobotContainer.m_shooter.stop();
-  }
+    // Called once the command ends or is interrupted.
+    @Override
+    public void end(boolean interrupted) {
+        RobotContainer.m_shooter.stop();
+    }
 
-  // Returns true when the command should end.
-  @Override
-  public boolean isFinished() {
-    return false;
-  }
+    // Returns true when the command should end.
+    @Override
+    public boolean isFinished() {
+        return false;
+    }
 }

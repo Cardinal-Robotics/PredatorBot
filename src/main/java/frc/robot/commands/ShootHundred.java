@@ -3,45 +3,46 @@
 // the WPILib BSD license file in the root directory of this project.
 
 package frc.robot.commands;
+
 import frc.robot.RobotContainer;
 import frc.robot.subsystems.Shooter;
 import edu.wpi.first.wpilibj2.command.Command;
 
 public class ShootHundred extends Command {
-  /** Creates a new ShootHundred. */
-  public ShootHundred(Shooter shooter) {
-    // Use addRequirements() here to declare subsystem dependencies.
-    addRequirements(RobotContainer.m_shooter);
-  }
+    /** Creates a new ShootHundred. */
+    public ShootHundred(Shooter shooter) {
+        // Use addRequirements() here to declare subsystem dependencies.
+        addRequirements(RobotContainer.m_shooter);
+    }
 
-  // Called when the command is initially scheduled.
-  @Override
-  public void initialize() {
-    
-  }
+    // Called when the command is initially scheduled.
+    @Override
+    public void initialize() {
 
-  // Called every time the scheduler runs while the command is scheduled.
-  @Override
-  public void execute() {
-     RobotContainer.m_shooter.spinner.set(-1);
-     RobotContainer.m_shooter.spinner2.set(-1);
-  if (RobotContainer.controller.getAButton()) {
+    }
 
-      RobotContainer.m_shooter.hundred();
-  } else {
-    RobotContainer.m_shooter.stop();
-  }
-}
+    // Called every time the scheduler runs while the command is scheduled.
+    @Override
+    public void execute() {
+        RobotContainer.m_shooter.spinner.set(-1);
+        RobotContainer.m_shooter.spinner2.set(-1);
+        if (RobotContainer.controller.getAButton()) {
 
-  // Called once the command ends or is interrupted.
-  @Override
-  public void end(boolean interrupted) {
-    
-  }
+            RobotContainer.m_shooter.hundred();
+        } else {
+            RobotContainer.m_shooter.stop();
+        }
+    }
 
-  // Returns true when the command should end.
-  @Override
-  public boolean isFinished() {
-    return false;
-  }
+    // Called once the command ends or is interrupted.
+    @Override
+    public void end(boolean interrupted) {
+
+    }
+
+    // Returns true when the command should end.
+    @Override
+    public boolean isFinished() {
+        return false;
+    }
 }
