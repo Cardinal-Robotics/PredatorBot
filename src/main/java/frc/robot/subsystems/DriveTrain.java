@@ -47,9 +47,11 @@ public class DriveTrain extends SubsystemBase {
     }
 
     // Field-Centric
-    public void MecDriveF(double speedy, double turn, double speedx, Rotation2d angle) {
-        mecDrive.driveCartesian(speedx * .5, speedy * .5, turn, angle);
-    }
+    public void MecDriveF(double speedY, double turn, double speedX, Rotation2d angle) {
+        mecDrive.driveCartesian(speedX * .5, speedY * .5, turn, angle);
+    } //please bro future me you absolute idiot charlie i will kill you but you need to do this as the drive function
+        //btw hi luke vu when you come to try and fix the code when it does not work
+        //honorable mention ChatGPT
 
     // Robot-Centric
     public void MecDriveR(double speedy, double turn, double speedx) {

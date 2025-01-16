@@ -28,6 +28,7 @@ public class LimeLightSubsystem extends SubsystemBase {
         SmartDashboard.putNumber("Direction", direction);
     }
 
+    private double test;
     public void align() {
         table = NetworkTableInstance.getDefault().getTable("limelight");
         double x = table.getEntry("tx").getDouble(100.0);
@@ -36,13 +37,24 @@ public class LimeLightSubsystem extends SubsystemBase {
             RobotContainer.m_driveTrain.backLeft.set(-0.4);
             RobotContainer.m_driveTrain.frontRight.set(-0.4);
             RobotContainer.m_driveTrain.backRight.set(0.4);
+            SmartDashboard.putString("Aligned?", "moving");
             direction = 1;
         } else if (x < -0.5) {
             RobotContainer.m_driveTrain.frontLeft.set(-0.4);
             RobotContainer.m_driveTrain.backLeft.set(0.4);
             RobotContainer.m_driveTrain.frontRight.set(0.4);
             RobotContainer.m_driveTrain.backRight.set(-0.4);
+            SmartDashboard.putString("Aligned?", "moving");
+
             direction = 2;
+        } else {
+            // Robot is aligned, stop moving
+            RobotContainer.m_driveTrain.frontLeft.set(0.0);
+            RobotContainer.m_driveTrain.backLeft.set(0.0);
+            RobotContainer.m_driveTrain.frontRight.set(0.0);
+            RobotContainer.m_driveTrain.backRight.set(0.0);
+            SmartDashboard.putString("Aligned?", "Yes");
+            direction = 0;  // Maybe 0 means the robot is aligned
         }
     }
 
