@@ -5,7 +5,6 @@
 
 package frc.robot.commands;
 
-import com.revrobotics.CANSparkMax;
 
 import edu.wpi.first.math.controller.PIDController;
 import frc.robot.RobotContainer;
@@ -27,6 +26,7 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
 import com.ctre.phoenix6.hardware.core.CorePigeon2;
 //import edu.wpi.first.wpilibj.GenericHID.Hand;
+import com.revrobotics.spark.SparkMax;
 
 public class CurveDrive extends Command {
     public CorePigeon2 gyro = new CorePigeon2(0);
@@ -60,7 +60,7 @@ public class CurveDrive extends Command {
     Translation2d frontRightLocation = new Translation2d(-.2255, .2586);
     public MecanumDriveKinematics kinematics = new MecanumDriveKinematics(frontLeftLocation, frontRightLocation,
             backLeftLocation, backRightLocation);
-    CANSparkMax[] motorControllers = RobotContainer.m_driveTrain.getSpark();
+    SparkMax[] motorControllers = RobotContainer.m_driveTrain.getSpark();
     PIDController turnController;
     SmartDashboard smartDashboard;
     MecanumDriveOdometry odometry;
@@ -98,6 +98,10 @@ public class CurveDrive extends Command {
         double y = table.getEntry("ty").getDouble(0.0);
         double aim = 0;
 
+        if (RobotContainer.controller.getAButton()) {
+            RobotContainer.m_limeLightSubsystem.align();
+        }
+
         if (RobotContainer.controller.getYButton()) {
             zeroHeading();
             this.setRAngle(0);
@@ -117,14 +121,17 @@ public class CurveDrive extends Command {
         if (POVAngle != -1) {
             this.setRAngle(POVAngle);
         }
+
         double rightX = -RobotContainer.controller.getRightX();
         double rightY = RobotContainer.controller.getRightY();
         double desiredAngle = arctanCalc(rightX, rightY);
         if (pythagoras(rightX, rightY) < 0.96) {
             rightX = 0;
             rightY = 0;
-            desiredAngle = this.getRAngle();
+
+            //desiredAngle = this.getRAngle();
         }
+
         double leftX = -RobotContainer.controller.getLeftX();
         double leftY = RobotContainer.controller.getLeftY();
         if (Math.abs(leftX) < 0.1) {
@@ -153,10 +160,14 @@ public class CurveDrive extends Command {
         if (desiredAngle > 180.0) {
             desiredAngle -= 360;
         }
+        SmartDashboard.putNumber("Angle diff", angleDiff);
+
+        /*
         double turn = RobotContainer.controller.getRightX();
         if (Math.abs(turn) < 0.1) {
             turn = 0.0;
         }
+         */
         double turnAmount = -turnController.calculate(angleDiff);
         if (Math.abs(angleDiff) < 0.3) {
             turnAmount = 0;
@@ -183,9 +194,11 @@ public class CurveDrive extends Command {
         SmartDashboard.putNumber("PIDOut", turnAmount);
         SmartDashboard.putNumber("DesiredAngle", desiredAngle);
 
+        // Disabled turning because of gyro issues, change 0 back to turnAmount to fix.
+        // Change new Rotation2d(0) to gyroRotInv
         // RobotContainer.m_driveTrain.MecDriveR(-leftX, turn, -leftY);
-        RobotContainer.m_driveTrain.MecDriveF(-leftX, turnAmount, -leftY, gyroRotInv);
-
+        RobotContainer.m_driveTrain.MecDriveF(-leftX, 0, -leftY, new Rotation2d(0));
+        
         // sets the POVAngle as as global level variable - stores dpad state
 
         double xOffset = table.getEntry("tx").getDouble(0.0);
@@ -280,7 +293,7 @@ public class CurveDrive extends Command {
      * Change these constants at the beginning of the program depending on the robot
      * you are using
      */
-    public MecanumDriveWheelPositions getWheelPositions(CANSparkMax[] motorControllers) {
+    public MecanumDriveWheelPositions getWheelPositions(SparkMax[] motorControllers) {
         return new MecanumDriveWheelPositions(
                 // This object takes motorControllers in order fl, fr, bl, br
                 (motorControllers[0].getEncoder().getPosition() / Gear) * Circ,
@@ -293,7 +306,7 @@ public class CurveDrive extends Command {
      * wheelSpeedConsumer takes a MecanumDriveWheelSpeeds object from its caller,
      * usually the autonomous protocol, which stores the speeds it wants the wheels
      * to go in meters per second, and it converts those m/s measurements into the
-     * -1.0 - 1.0 double that the CANSparkMax motor controllers take to set speed.
+     * -1.0 - 1.0 double that the SparkMax motor controllers take to set speed.
      * The equation used for this equation is a linear relationship between that
      * speed double and revolutions/s OF THE MOTOR, NOT THE WHEEL
      * f(x) = 96.655x - 1.8
@@ -339,7 +352,6 @@ public class CurveDrive extends Command {
     public void AimX() {
         NetworkTable table = NetworkTableInstance.getDefault().getTable("limelight");
         double[] botpose = table.getEntry("botpose_wpired").getDoubleArray(new double[7]);
-        ;
         var alliance = DriverStation.getAlliance();
         // if (alliance.get().equals(DriverStation.Alliance.Blue)) {
         // botpose = table.getEntry("botpose_wpiblue").getDoubleArray(new double[7]);
@@ -363,7 +375,7 @@ public class CurveDrive extends Command {
     }
 
     private double getYaw() {
-        return Math.toRadians(gyro.getYaw().getValueAsDouble());
+        return 0; //Math.toRadians(gyro.getYaw().getValueAsDouble());
     }
 }
 

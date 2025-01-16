@@ -8,9 +8,9 @@ import frc.robot.RobotContainer;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
-import com.revrobotics.CANSparkMax;
 import com.revrobotics.RelativeEncoder;
-import com.revrobotics.CANSparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.drive.MecanumDrive;
@@ -18,23 +18,19 @@ import edu.wpi.first.math.kinematics.MecanumDriveWheelSpeeds;
 
 public class DriveTrain extends SubsystemBase {
     /** Creates a new DriveTrain. */
-    CANSparkMax frontLeft;
-    CANSparkMax backLeft;
-    CANSparkMax frontRight;
-    CANSparkMax backRight;
+    SparkMax frontLeft;
+    SparkMax backLeft;
+    SparkMax frontRight;
+    SparkMax backRight;
     RelativeEncoder frontleftEncoder;
     MecanumDrive mecDrive;
 
     public DriveTrain() {
-        frontLeft = new CANSparkMax(1, MotorType.kBrushless);
-        backLeft = new CANSparkMax(2, MotorType.kBrushless);
-        backRight = new CANSparkMax(3, MotorType.kBrushless);
-        frontRight = new CANSparkMax(4, MotorType.kBrushless);
-
-        frontLeft.setSmartCurrentLimit(50);
-        backLeft.setSmartCurrentLimit(50);
-        backRight.setSmartCurrentLimit(50);
-        frontRight.setSmartCurrentLimit(50);
+        
+        frontLeft = new SparkMax(1, MotorType.kBrushless);
+        backLeft = new SparkMax(2, MotorType.kBrushless);
+        backRight = new SparkMax(3, MotorType.kBrushless);
+        frontRight = new SparkMax(4, MotorType.kBrushless);
 
         frontLeft.getEncoder().setPosition(0.0);
         backLeft.getEncoder().setPosition(0.0);
@@ -94,8 +90,8 @@ public class DriveTrain extends SubsystemBase {
 
     }
 
-    public CANSparkMax[] getSpark() {
-        CANSparkMax[] motorControllers = new CANSparkMax[4];
+    public SparkMax[] getSpark() {
+        SparkMax[] motorControllers = new SparkMax[4];
         motorControllers[0] = this.frontLeft;
         motorControllers[1] = this.backLeft;
         motorControllers[2] = this.backRight;

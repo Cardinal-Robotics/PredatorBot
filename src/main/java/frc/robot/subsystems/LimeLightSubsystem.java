@@ -14,11 +14,39 @@ import frc.robot.RobotContainer;
 public class LimeLightSubsystem extends SubsystemBase {
     /** Creates a new LimeLightSubsystem. */
     NetworkTable table;
+    int direction = 0;
 
     public LimeLightSubsystem() {
     }
 
-    public void LimeLightX() {
+    public void tagSensor() {
+        table = NetworkTableInstance.getDefault().getTable("limelight"); // gets 8 values from limelight
+        double isVisible = table.getEntry("tv").getDouble(4300);
+        double x = table.getEntry("tx").getDouble(100.0); // if no value, sets to zero
+        SmartDashboard.putNumber("distance", x);
+        SmartDashboard.putNumber("Is Visible", isVisible);
+        SmartDashboard.putNumber("Direction", direction);
+    }
+
+    public void align() {
+        table = NetworkTableInstance.getDefault().getTable("limelight");
+        double x = table.getEntry("tx").getDouble(100.0);
+        if (x > 0.5) {
+            RobotContainer.m_driveTrain.frontLeft.set(0.4);
+            RobotContainer.m_driveTrain.backLeft.set(-0.4);
+            RobotContainer.m_driveTrain.frontRight.set(-0.4);
+            RobotContainer.m_driveTrain.backRight.set(0.4);
+            direction = 1;
+        } else if (x < -0.5) {
+            RobotContainer.m_driveTrain.frontLeft.set(-0.4);
+            RobotContainer.m_driveTrain.backLeft.set(0.4);
+            RobotContainer.m_driveTrain.frontRight.set(0.4);
+            RobotContainer.m_driveTrain.backRight.set(-0.4);
+            direction = 2;
+        }
+    }
+
+    /* public void LimeLightX() {
         table = NetworkTableInstance.getDefault().getTable("limelight");
         double x = table.getEntry("tx").getDouble(0.0);
         double[] botpose_blue = table.getEntry("botpose_wpiblue").getDoubleArray(new double[7]);
@@ -76,7 +104,7 @@ public class LimeLightSubsystem extends SubsystemBase {
                 RobotContainer.m_driveTrain.straight(0);
             }
         }
-    }
+    } */
 
     @Override
     public void periodic() {
