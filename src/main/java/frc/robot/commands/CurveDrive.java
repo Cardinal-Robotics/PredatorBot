@@ -125,7 +125,7 @@ public class CurveDrive extends Command {
             rightX = 0;
             rightY = 0;
 
-            // desiredAngle = this.getRAngle();
+            desiredAngle = this.getRAngle();
         }
 
         double leftX = -RobotContainer.controller.getLeftX();
@@ -362,7 +362,7 @@ public class CurveDrive extends Command {
     }
 
     private double getYaw() {
-        return 0; // Math.toRadians(gyro.getYaw().getValueAsDouble());
+        return Math.toRadians(gyro.getYaw().getValueAsDouble());
     }
 }
 
