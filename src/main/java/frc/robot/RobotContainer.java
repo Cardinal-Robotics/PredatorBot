@@ -4,28 +4,26 @@
 
 package frc.robot;
 
-import java.util.List;
-
-import edu.wpi.first.wpilibj.GenericHID;
-import edu.wpi.first.wpilibj.XboxController;
-import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.POVButton;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.GenericHID;
+
+import frc.robot.subsystems.LimeLightSubsystem;
+import frc.robot.subsystems.AprilTagSubsystem;
+import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.Shooter;
+import frc.robot.subsystems.Turret;
+import frc.robot.subsystems.Fire;
+
 import frc.robot.commands.AprilTagCommand;
+import frc.robot.commands.ShootHundred;
+import frc.robot.commands.ShootFifty;
 import frc.robot.commands.CurveDrive;
 import frc.robot.commands.FireServo;
 import frc.robot.commands.LimeLight;
-import frc.robot.commands.MoveLeftRight;
-import frc.robot.commands.MoveUpDown;
-import frc.robot.commands.ShootHundred;
 import frc.robot.commands.Shooty;
-import frc.robot.subsystems.AprilTagSubsystem;
-import frc.robot.subsystems.DriveTrain;
-import frc.robot.subsystems.Fire;
-import frc.robot.subsystems.LimeLightSubsystem;
-import frc.robot.subsystems.Shooter;
-import frc.robot.subsystems.Turret;
-import frc.robot.commands.ShootFifty;
 
 /**
  * This class is where the bulk of the robot should be declared. Since
@@ -37,24 +35,26 @@ import frc.robot.commands.ShootFifty;
  * subsystems, commands, and button mappings) should be declared here.
  */
 public class RobotContainer {
-    // The robot's subsystems and commands are defined here...
-    public static DriveTrain m_driveTrain = new DriveTrain();
-    public static Turret m_turret = new Turret();
-    public static Shooter m_shooter = new Shooter();
+    // Subsystems
     public static LimeLightSubsystem m_limeLightSubsystem = new LimeLightSubsystem();
-    public static AprilTagSubsystem m_apriltagsubsystem = new AprilTagSubsystem();
+    public static AprilTagSubsystem m_aprilTagSubsystem = new AprilTagSubsystem();
+    public static DriveTrain m_driveTrain = new DriveTrain();
+    public static Shooter m_shooter = new Shooter();
+    public static Turret m_turret = new Turret();
     public static Fire m_fire = new Fire();
 
+    // Commands
+    public static AprilTagCommand m_aprilTagCommand = new AprilTagCommand(m_aprilTagSubsystem);
     public static LimeLight m_limeLight = new LimeLight(m_limeLightSubsystem);
-    public static AprilTagCommand m_apriltagkcommand = new AprilTagCommand(m_apriltagsubsystem);
+
     public static CurveDrive m_curveDrive = new CurveDrive(m_driveTrain);
-    public static MoveUpDown m_moveUpDown = new MoveUpDown(m_turret);
-    public static FireServo m_fireServo = new FireServo(m_fire);
-    public static MoveLeftRight m_moveLeftRight = new MoveLeftRight(m_turret);
-    public static ShootFifty m_shootFifty = new ShootFifty(m_shooter);
+
     public static ShootHundred m_shootHundred = new ShootHundred(m_shooter);
+    public static ShootFifty m_shootFifty = new ShootFifty(m_shooter);
+    public static FireServo m_fireServo = new FireServo(m_fire);
     public static Shooty m_shooty = new Shooty(m_shooter);
 
+    // Controls
     public static XboxController controller = new XboxController(0);
 
     public static POVButton l = new POVButton(controller, 270);
@@ -97,7 +97,6 @@ public class RobotContainer {
          */
         m_limeLightSubsystem.setDefaultCommand(RobotContainer.m_limeLight);
         m_driveTrain.setDefaultCommand(RobotContainer.m_curveDrive);
-        m_turret.setDefaultCommand(RobotContainer.m_moveUpDown);
         m_fire.setDefaultCommand(RobotContainer.m_fireServo);
         m_shooter.setDefaultCommand(m_shootHundred);
     }
@@ -112,7 +111,7 @@ public class RobotContainer {
      */
     private void configureButtonBindings() {
         // aim.whileTrue(m_aimRepeat);
-        a.whileTrue(m_shootHundred);
+        // a.whileTrue(m_shootHundred);
 
     }
 

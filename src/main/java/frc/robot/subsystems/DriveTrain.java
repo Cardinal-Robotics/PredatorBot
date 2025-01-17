@@ -17,16 +17,14 @@ import edu.wpi.first.wpilibj.drive.MecanumDrive;
 import edu.wpi.first.math.kinematics.MecanumDriveWheelSpeeds;
 
 public class DriveTrain extends SubsystemBase {
-    /** Creates a new DriveTrain. */
+    MecanumDrive mecanumDrive;
+
     SparkMax frontLeft;
     SparkMax backLeft;
     SparkMax frontRight;
     SparkMax backRight;
-    RelativeEncoder frontleftEncoder;
-    MecanumDrive mecDrive;
 
     public DriveTrain() {
-        
         frontLeft = new SparkMax(1, MotorType.kBrushless);
         backLeft = new SparkMax(2, MotorType.kBrushless);
         backRight = new SparkMax(3, MotorType.kBrushless);
@@ -42,54 +40,21 @@ public class DriveTrain extends SubsystemBase {
         backRight.setInverted(true);
         frontRight.setInverted(true);
 
-        mecDrive = new MecanumDrive(frontLeft, backLeft, frontRight, backRight);
-        mecDrive.setSafetyEnabled(false);
+        mecanumDrive = new MecanumDrive(frontLeft, backLeft, frontRight, backRight);
+        mecanumDrive.setSafetyEnabled(false);
     }
 
     // Field-Centric
     public void MecDriveF(double speedY, double turn, double speedX, Rotation2d angle) {
-        mecDrive.driveCartesian(speedX * .5, speedY * .5, turn, angle);
-    } //please bro future me you absolute idiot charlie i will kill you but you need to do this as the drive function
-        //btw hi luke vu when you come to try and fix the code when it does not work
-        //honorable mention ChatGPT
+        mecanumDrive.driveCartesian(speedX * .5, speedY * .5, turn, angle);
+    } // please bro future me you absolute idiot charlie i will kill you but you need
+      // to do this as the drive function
+      // btw hi luke vu when you come to try and fix the code when it does not work
+      // honorable mention ChatGPT
 
     // Robot-Centric
     public void MecDriveR(double speedy, double turn, double speedx) {
-        mecDrive.driveCartesian(speedx, speedy, turn);
-    }
-
-    public void rotate(double rotate) {
-        frontLeft.set(rotate * 0.8);
-        backLeft.set(rotate * 0.8);
-        frontRight.set(-rotate * 0.8);
-        backRight.set(-rotate * 0.8);
-
-        straight(0);
-    }
-
-    public void straight(double speed) {
-        frontLeft.set(speed * 0.8);
-        backLeft.set(speed * 0.8);
-        frontRight.set(speed * 0.8);
-        backRight.set(speed * 0.8);
-    }
-
-    public void strafeRight(double speed) {
-        frontLeft.set(speed * 0.8);
-        backLeft.set(-speed * 0.8);
-        frontRight.set(-speed * 0.8);
-        backRight.set(speed * 0.8);
-    }
-
-    public void strafeLeft(double speed) {
-        frontLeft.set(-speed * 0.8);
-        backLeft.set(speed * 0.8);
-        frontRight.set(speed * 0.8);
-        backRight.set(-speed * 0.8);
-    }
-
-    public void rawMove(MecanumDriveWheelSpeeds wheelSpeeds) {
-
+        mecanumDrive.driveCartesian(speedx, speedy, turn);
     }
 
     public SparkMax[] getSpark() {

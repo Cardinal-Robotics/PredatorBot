@@ -29,6 +29,7 @@ public class LimeLightSubsystem extends SubsystemBase {
     }
 
     private double test;
+
     public void align() {
         table = NetworkTableInstance.getDefault().getTable("limelight");
         double x = table.getEntry("tx").getDouble(100.0);
@@ -54,69 +55,76 @@ public class LimeLightSubsystem extends SubsystemBase {
             RobotContainer.m_driveTrain.frontRight.set(0.0);
             RobotContainer.m_driveTrain.backRight.set(0.0);
             SmartDashboard.putString("Aligned?", "Yes");
-            direction = 0;  // Maybe 0 means the robot is aligned
+            direction = 0; // Maybe 0 means the robot is aligned
         }
     }
 
-    /* public void LimeLightX() {
-        table = NetworkTableInstance.getDefault().getTable("limelight");
-        double x = table.getEntry("tx").getDouble(0.0);
-        double[] botpose_blue = table.getEntry("botpose_wpiblue").getDoubleArray(new double[7]);
-
-        double OldRange = (30 - -30);
-        double NewRange = (.64 - .32);
-        double NewValue = (((x - -30) * NewRange) / OldRange) + .32;
-        double turn = NewValue;
-
-        Turret.horiPivot.set(turn);
-    }
-
-    public void LimeLightY() {
-        table = NetworkTableInstance.getDefault().getTable("limelight");
-        double y = table.getEntry("ty").getDouble(0.0);
-        double area = table.getEntry("ta").getDouble(0.0);
-
-        double OldRange = (25 - -25);
-        double NewRange = (.45 - .25);
-        double NewValue = (((y - -25) * NewRange) / OldRange) + .2;
-        double turn = NewValue;
-        if (area < 1) {
-            Turret.vertiPivot.set(turn + .04);
-        }
-        if (area > 1) {
-            Turret.vertiPivot.set(turn);
-        }
-    }
-
-    public void Number() {
-        table = NetworkTableInstance.getDefault().getTable("limelight");
-        double[] botpose_blue = table.getEntry("botpose_wpiblue").getDoubleArray(new double[7]);
-        double[] botpose_red = table.getEntry("botpose_wpired").getDoubleArray(new double[7]);
-        SmartDashboard.putNumber("X", botpose_red[0]);
-        SmartDashboard.putNumber("Y", botpose_red[1]);
-        // SmartDashboard.putNumber("array 2", botpose_red[2]);
-        // SmartDashboard.putNumber("array 3", botpose_red[3]);
-        // SmartDashboard.putNumber("array 4", botpose_red[4]);
-        SmartDashboard.putNumber("Yaw", botpose_red[5]);
-        // SmartDashboard.putNumber("array 6", botpose_red[6]);
-    }
-
-    public void lineup() {
-        table = NetworkTableInstance.getDefault().getTable("limelight");
-        double[] botpose_blue = table.getEntry("botpose_wpiblue").getDoubleArray(new double[7]);
-        double[] botpose_red = table.getEntry("botpose_wpired").getDoubleArray(new double[7]);
-        if (botpose_red[0] != 0) {
-            if (botpose_red[0] < 1.6 || botpose_red[0] > 1.7) {
-                RobotContainer.m_driveTrain.straight(botpose_red[0] - 1.6);
-            } else if (botpose_red[0] >= 1.6 && botpose_blue[0] < 1.7) {
-                if (botpose_red[1] < 1.3 || botpose_red[1] > 1.4) {
-                    RobotContainer.m_driveTrain.strafeRight(botpose_red[1]);
-                }
-            } else if (botpose_blue[1] >= 1.3 && botpose_blue[1] < 1.4) {
-                RobotContainer.m_driveTrain.straight(0);
-            }
-        }
-    } */
+    /*
+     * public void LimeLightX() {
+     * table = NetworkTableInstance.getDefault().getTable("limelight");
+     * double x = table.getEntry("tx").getDouble(0.0);
+     * double[] botpose_blue = table.getEntry("botpose_wpiblue").getDoubleArray(new
+     * double[7]);
+     * 
+     * double OldRange = (30 - -30);
+     * double NewRange = (.64 - .32);
+     * double NewValue = (((x - -30) * NewRange) / OldRange) + .32;
+     * double turn = NewValue;
+     * 
+     * Turret.horiPivot.set(turn);
+     * }
+     * 
+     * public void LimeLightY() {
+     * table = NetworkTableInstance.getDefault().getTable("limelight");
+     * double y = table.getEntry("ty").getDouble(0.0);
+     * double area = table.getEntry("ta").getDouble(0.0);
+     * 
+     * double OldRange = (25 - -25);
+     * double NewRange = (.45 - .25);
+     * double NewValue = (((y - -25) * NewRange) / OldRange) + .2;
+     * double turn = NewValue;
+     * if (area < 1) {
+     * Turret.vertiPivot.set(turn + .04);
+     * }
+     * if (area > 1) {
+     * Turret.vertiPivot.set(turn);
+     * }
+     * }
+     * 
+     * public void Number() {
+     * table = NetworkTableInstance.getDefault().getTable("limelight");
+     * double[] botpose_blue = table.getEntry("botpose_wpiblue").getDoubleArray(new
+     * double[7]);
+     * double[] botpose_red = table.getEntry("botpose_wpired").getDoubleArray(new
+     * double[7]);
+     * SmartDashboard.putNumber("X", botpose_red[0]);
+     * SmartDashboard.putNumber("Y", botpose_red[1]);
+     * // SmartDashboard.putNumber("array 2", botpose_red[2]);
+     * // SmartDashboard.putNumber("array 3", botpose_red[3]);
+     * // SmartDashboard.putNumber("array 4", botpose_red[4]);
+     * SmartDashboard.putNumber("Yaw", botpose_red[5]);
+     * // SmartDashboard.putNumber("array 6", botpose_red[6]);
+     * }
+     * 
+     * public void lineup() {
+     * table = NetworkTableInstance.getDefault().getTable("limelight");
+     * double[] botpose_blue = table.getEntry("botpose_wpiblue").getDoubleArray(new
+     * double[7]);
+     * double[] botpose_red = table.getEntry("botpose_wpired").getDoubleArray(new
+     * double[7]);
+     * if (botpose_red[0] != 0) {
+     * if (botpose_red[0] < 1.6 || botpose_red[0] > 1.7) {
+     * RobotContainer.m_driveTrain.straight(botpose_red[0] - 1.6);
+     * } else if (botpose_red[0] >= 1.6 && botpose_blue[0] < 1.7) {
+     * if (botpose_red[1] < 1.3 || botpose_red[1] > 1.4) {
+     * RobotContainer.m_driveTrain.strafeRight(botpose_red[1]);
+     * }
+     * } else if (botpose_blue[1] >= 1.3 && botpose_blue[1] < 1.4) {
+     * RobotContainer.m_driveTrain.straight(0);
+     * }
+     * }
+     * }
+     */
 
     @Override
     public void periodic() {

@@ -4,20 +4,14 @@
 
 package frc.robot.commands;
 
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.RobotContainer;
 import frc.robot.subsystems.LimeLightSubsystem;
+import frc.robot.RobotContainer;
+
+import edu.wpi.first.wpilibj2.command.Command;
 
 public class LimeLight extends Command {
-    /** Creates a new LimeLight. */
     public LimeLight(LimeLightSubsystem limeLightSubsystem) {
-        // Use addRequirements() here to declare subsystem dependencies.
         addRequirements(RobotContainer.m_limeLightSubsystem);
-    }
-    // Called when the command is initially scheduled.
-    @Override
-    public void initialize() {
     }
 
     // Called every time the scheduler runs while the command is scheduled.
@@ -26,12 +20,15 @@ public class LimeLight extends Command {
         RobotContainer.m_limeLightSubsystem.tagSensor();
     }
 
-    // Called once the command ends or is interrupted.
+    // Called when the command is initially scheduled.
+    @Override
+    public void initialize() {
+    }
+
     @Override
     public void end(boolean interrupted) {
     }
 
-    // Returns true when the command should end.
     @Override
     public boolean isFinished() {
         return false;

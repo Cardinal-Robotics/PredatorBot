@@ -4,9 +4,9 @@
 
 package frc.robot.commands;
 
-import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.AprilTagSubsystem;
-import edu.wpi.first.apriltag.AprilTag;
+
+import edu.wpi.first.wpilibj2.command.Command;
 
 public class AprilTagCommand extends Command {
     /** Creates a new AprilTag. */

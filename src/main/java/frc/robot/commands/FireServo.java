@@ -4,10 +4,10 @@
 
 package frc.robot.commands;
 
-import frc.robot.RobotContainer;
-import frc.robot.subsystems.Fire;
-import frc.robot.subsystems.Turret;
 import edu.wpi.first.wpilibj2.command.Command;
+
+import frc.robot.subsystems.Fire;
+import frc.robot.RobotContainer;
 
 public class FireServo extends Command {
     /** Creates a new FireServo. */

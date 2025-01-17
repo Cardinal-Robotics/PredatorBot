@@ -1,32 +1,32 @@
-
 // Copyright (c) FIRST and other WPILib contributors.
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
 package frc.robot.commands;
 
-
-import edu.wpi.first.math.controller.PIDController;
-import frc.robot.RobotContainer;
-import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.subsystems.DriveTrain;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.networktables.NetworkTable;
-import edu.wpi.first.networktables.NetworkTableInstance;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import java.lang.Math;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.kinematics.MecanumDriveKinematics;
-import edu.wpi.first.math.kinematics.MecanumDriveOdometry;
 import edu.wpi.first.math.kinematics.MecanumDriveWheelPositions;
 import edu.wpi.first.math.kinematics.MecanumDriveWheelSpeeds;
-import frc.robot.Constants;
+import edu.wpi.first.math.kinematics.MecanumDriveKinematics;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.math.kinematics.MecanumDriveOdometry;
+import edu.wpi.first.networktables.NetworkTableInstance;
+import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.networktables.NetworkTable;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.Timer;
+
 import com.ctre.phoenix6.hardware.core.CorePigeon2;
-//import edu.wpi.first.wpilibj.GenericHID.Hand;
 import com.revrobotics.spark.SparkMax;
+
+import frc.robot.subsystems.DriveTrain;
+import frc.robot.RobotContainer;
+import frc.robot.Constants;
+
+import java.lang.Math;
 
 public class CurveDrive extends Command {
     public CorePigeon2 gyro = new CorePigeon2(0);
@@ -129,7 +129,7 @@ public class CurveDrive extends Command {
             rightX = 0;
             rightY = 0;
 
-            //desiredAngle = this.getRAngle();
+            // desiredAngle = this.getRAngle();
         }
 
         double leftX = -RobotContainer.controller.getLeftX();
@@ -163,10 +163,10 @@ public class CurveDrive extends Command {
         SmartDashboard.putNumber("Angle diff", angleDiff);
 
         /*
-        double turn = RobotContainer.controller.getRightX();
-        if (Math.abs(turn) < 0.1) {
-            turn = 0.0;
-        }
+         * double turn = RobotContainer.controller.getRightX();
+         * if (Math.abs(turn) < 0.1) {
+         * turn = 0.0;
+         * }
          */
         double turnAmount = -turnController.calculate(angleDiff);
         if (Math.abs(angleDiff) < 0.3) {
@@ -198,7 +198,7 @@ public class CurveDrive extends Command {
         // Change new Rotation2d(0) to gyroRotInv
         // RobotContainer.m_driveTrain.MecDriveR(-leftX, turn, -leftY);
         RobotContainer.m_driveTrain.MecDriveF(-leftX, 0, -leftY, new Rotation2d(0));
-        
+
         // sets the POVAngle as as global level variable - stores dpad state
 
         double xOffset = table.getEntry("tx").getDouble(0.0);
@@ -375,7 +375,7 @@ public class CurveDrive extends Command {
     }
 
     private double getYaw() {
-        return 0; //Math.toRadians(gyro.getYaw().getValueAsDouble());
+        return 0; // Math.toRadians(gyro.getYaw().getValueAsDouble());
     }
 }
 
