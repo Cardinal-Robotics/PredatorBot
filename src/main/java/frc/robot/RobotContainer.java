@@ -16,12 +16,13 @@ import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Shooter;
 import frc.robot.subsystems.Turret;
 import frc.robot.subsystems.Fire;
-
+import frc.robot.subsystems.LEDsubsystem;
 import frc.robot.commands.AprilTagCommand;
 import frc.robot.commands.ShootHundred;
 import frc.robot.commands.ShootFifty;
 import frc.robot.commands.CurveDrive;
 import frc.robot.commands.FireServo;
+import frc.robot.commands.LEDcommand;
 import frc.robot.commands.LimeLight;
 import frc.robot.commands.Shooty;
 
@@ -42,10 +43,12 @@ public class RobotContainer {
     public static Shooter m_shooter = new Shooter();
     public static Turret m_turret = new Turret();
     public static Fire m_fire = new Fire();
+    public static LEDsubsystem m_LEDsubsystem = new LEDsubsystem();
 
     // Commands
     public static AprilTagCommand m_aprilTagCommand = new AprilTagCommand(m_aprilTagSubsystem);
     public static LimeLight m_limeLight = new LimeLight(m_limeLightSubsystem);
+    public static LEDcommand m_LEDCommand = new LEDcommand(m_LEDsubsystem);
 
     public static CurveDrive m_curveDrive = new CurveDrive(m_driveTrain);
 
@@ -99,6 +102,7 @@ public class RobotContainer {
         m_driveTrain.setDefaultCommand(RobotContainer.m_curveDrive);
         m_fire.setDefaultCommand(RobotContainer.m_fireServo);
         m_shooter.setDefaultCommand(m_shootHundred);
+        m_LEDsubsystem.setDefaultCommand(m_LEDCommand);
     }
 
     /**
