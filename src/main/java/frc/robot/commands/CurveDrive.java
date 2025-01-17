@@ -93,13 +93,9 @@ public class CurveDrive extends Command {
     // Called every time the scheduler runs while the command is scheduled.
     @Override
     public void execute() {
-        NetworkTable table = NetworkTableInstance.getDefault().getTable("limelight");
-        double x = table.getEntry("tx").getDouble(0.0);
-        double y = table.getEntry("ty").getDouble(0.0);
-        double aim = 0;
-
         if (RobotContainer.controller.getAButton()) {
             RobotContainer.m_limeLightSubsystem.align();
+            return;
         }
 
         if (RobotContainer.controller.getYButton()) {
@@ -200,15 +196,6 @@ public class CurveDrive extends Command {
         RobotContainer.m_driveTrain.MecDriveF(-leftX, 0, -leftY, new Rotation2d(0));
 
         // sets the POVAngle as as global level variable - stores dpad state
-
-        double xOffset = table.getEntry("tx").getDouble(0.0);
-        if (RobotContainer.controller.getRawButton(7)) {
-            if (xOffset < -5) {
-                desiredAngle = desiredAngle - .4;
-            } else if (xOffset > 5) {
-                desiredAngle = desiredAngle + .4;
-            }
-        }
 
         this.setPOV(POVAngle);
         this.setRAngle(desiredAngle);
