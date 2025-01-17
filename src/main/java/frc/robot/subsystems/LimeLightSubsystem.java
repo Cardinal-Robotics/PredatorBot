@@ -15,6 +15,7 @@ public class LimeLightSubsystem extends SubsystemBase {
     /** Creates a new LimeLightSubsystem. */
     NetworkTable table;
     int direction = 0;
+    boolean yAligned = false;
 
     public LimeLightSubsystem() {
     }
@@ -32,22 +33,23 @@ public class LimeLightSubsystem extends SubsystemBase {
 
     public void align() {
         table = NetworkTableInstance.getDefault().getTable("limelight");
+        double s = table.getEntry("ts").getDouble(40000);
         double x = table.getEntry("tx").getDouble(100.0);
-        if (x > 0.5) {
-            RobotContainer.m_driveTrain.frontLeft.set(0.4);
-            RobotContainer.m_driveTrain.backLeft.set(-0.4);
-            RobotContainer.m_driveTrain.frontRight.set(-0.4);
-            RobotContainer.m_driveTrain.backRight.set(0.4);
+        double y = table.getEntry("ty").getDouble(100.0);
+        SmartDashboard.putNumber("Skew", s);
+        if (x > 1) {
+            RobotContainer.m_driveTrain.frontLeft.set(0.2);
+            RobotContainer.m_driveTrain.frontRight.set(-0.2);
+            RobotContainer.m_driveTrain.backLeft.set(-0.2);
+            RobotContainer.m_driveTrain.backRight.set(0.2);
             SmartDashboard.putString("Aligned?", "moving");
-            direction = 1;
-        } else if (x < -0.5) {
-            RobotContainer.m_driveTrain.frontLeft.set(-0.4);
-            RobotContainer.m_driveTrain.backLeft.set(0.4);
-            RobotContainer.m_driveTrain.frontRight.set(0.4);
-            RobotContainer.m_driveTrain.backRight.set(-0.4);
+        } else if (x < -1) {
+            RobotContainer.m_driveTrain.frontLeft.set(-0.2);
+            RobotContainer.m_driveTrain.backLeft.set(0.2);
+            RobotContainer.m_driveTrain.frontRight.set(0.2);
+            RobotContainer.m_driveTrain.backRight.set(-0.2);
             SmartDashboard.putString("Aligned?", "moving");
 
-            direction = 2;
         } else {
             // Robot is aligned, stop moving
             RobotContainer.m_driveTrain.frontLeft.set(0.0);
@@ -55,7 +57,27 @@ public class LimeLightSubsystem extends SubsystemBase {
             RobotContainer.m_driveTrain.frontRight.set(0.0);
             RobotContainer.m_driveTrain.backRight.set(0.0);
             SmartDashboard.putString("Aligned?", "Yes");
-            direction = 0; // Maybe 0 means the robot is aligned
+        }
+        if (x < 1 && x > -1) {
+            if (y < -1) {
+                RobotContainer.m_driveTrain.frontLeft.set(0.2);
+                RobotContainer.m_driveTrain.backLeft.set(0.2);
+                RobotContainer.m_driveTrain.frontRight.set(0.2);
+                RobotContainer.m_driveTrain.backRight.set(0.2);
+                SmartDashboard.putString("Aligned?", "moving");
+            } else if (y > 1) {
+                RobotContainer.m_driveTrain.frontLeft.set(-0.2);
+                RobotContainer.m_driveTrain.backLeft.set(-0.2);
+                RobotContainer.m_driveTrain.frontRight.set(-0.2);
+                RobotContainer.m_driveTrain.backRight.set(-0.2);
+                SmartDashboard.putString("Aligned?", "moving");
+            } else {
+                RobotContainer.m_driveTrain.frontLeft.set(0);
+                RobotContainer.m_driveTrain.backLeft.set(0);
+                RobotContainer.m_driveTrain.frontRight.set(0);
+                RobotContainer.m_driveTrain.backRight.set(0);
+                SmartDashboard.putString("Aligned?", "unmoving"); // GOD IS THE UNMOVED MOVER
+            }
         }
     }
 

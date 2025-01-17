@@ -29,7 +29,7 @@ import frc.robot.Constants;
 import java.lang.Math;
 
 public class CurveDrive extends Command {
-    public CorePigeon2 gyro = new CorePigeon2(0);
+    // public CorePigeon2 gyro = new CorePigeon2(0);
     Double POVAngle;
     Double POVStore = 0.0;
     Double RAngleStore = 0.0;
@@ -358,11 +358,11 @@ public class CurveDrive extends Command {
     }
 
     public void zeroHeading() {
-        gyro.setYaw(0);
+        // gyro.setYaw(0);
     }
 
     private double getYaw() {
-        return Math.toRadians(gyro.getYaw().getValueAsDouble());
+        return 0;// Math.toRadians(gyro.getYaw().getValueAsDouble());
     }
 }
 
