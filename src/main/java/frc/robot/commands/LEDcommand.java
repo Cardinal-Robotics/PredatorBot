@@ -13,7 +13,7 @@ import frc.robot.subsystems.LimeLightSubsystem;
 public class LEDcommand extends Command {
     /** Creates a new LEDcommand. */
     public LEDcommand(LEDsubsystem LEDSubsystem) {
-        addRequirements(RobotContainer.m_LEDsubsystem);
+        //addRequirements(RobotContainer.m_LEDsubsystem);
     }
 
     // Called when the command is initially scheduled.
@@ -24,7 +24,7 @@ public class LEDcommand extends Command {
     // Called every time the scheduler runs while the command is scheduled.
     @Override
     public void execute() {
-        RobotContainer.m_LEDsubsystem.setRed();
+        //RobotContainer.m_LEDsubsystem.setRed();
     }
 
     // Called once the command ends or is interrupted.

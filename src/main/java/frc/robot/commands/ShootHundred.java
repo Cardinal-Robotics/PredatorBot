@@ -12,7 +12,7 @@ public class ShootHundred extends Command {
     /** Creates a new ShootHundred. */
     public ShootHundred(Shooter shooter) {
         // Use addRequirements() here to declare subsystem dependencies.
-        addRequirements(RobotContainer.m_shooter);
+        //addRequirements(RobotContainer.m_shooter);
     }
 
     // Called when the command is initially scheduled.
@@ -24,14 +24,14 @@ public class ShootHundred extends Command {
     // Called every time the scheduler runs while the command is scheduled.
     @Override
     public void execute() {
-        RobotContainer.m_shooter.spinner.set(-1);
-        RobotContainer.m_shooter.spinner2.set(-1);
-        if (RobotContainer.controller.getAButton()) {
+        //RobotContainer.m_shooter.spinner.set(-1);
+        //RobotContainer.m_shooter.spinner2.set(-1);
+        //if (RobotContainer.controller.getAButton()) {
 
-            RobotContainer.m_shooter.hundred();
-        } else {
-            RobotContainer.m_shooter.stop();
-        }
+        //    RobotContainer.m_shooter.hundred();
+        //} else {
+        //    RobotContainer.m_shooter.stop();
+        //}
     }
 
     // Called once the command ends or is interrupted.

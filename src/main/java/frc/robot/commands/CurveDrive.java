@@ -94,7 +94,7 @@ public class CurveDrive extends Command {
     @Override
     public void execute() {
         if (RobotContainer.controller.getAButton()) {
-            RobotContainer.m_limeLightSubsystem.align();
+            //RobotContainer.m_limeLightSubsystem.align();
             return;
         }
 

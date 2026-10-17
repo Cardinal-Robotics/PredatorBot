@@ -37,25 +37,25 @@ import frc.robot.commands.Shooty;
  */
 public class RobotContainer {
     // Subsystems
-    public static LimeLightSubsystem m_limeLightSubsystem = new LimeLightSubsystem();
-    public static AprilTagSubsystem m_aprilTagSubsystem = new AprilTagSubsystem();
+    //public static LimeLightSubsystem m_limeLightSubsystem = new LimeLightSubsystem();
+    //public static AprilTagSubsystem m_aprilTagSubsystem = new AprilTagSubsystem();
     public static DriveTrain m_driveTrain = new DriveTrain();
-    public static Shooter m_shooter = new Shooter();
-    public static Turret m_turret = new Turret();
-    public static Fire m_fire = new Fire();
-    public static LEDsubsystem m_LEDsubsystem = new LEDsubsystem();
+    //public static Shooter m_shooter = new Shooter();
+    //public static Turret m_turret = new Turret();
+    //public static Fire m_fire = new Fire();
+    //public static LEDsubsystem m_LEDsubsystem = new LEDsubsystem();
 
     // Commands
-    public static AprilTagCommand m_aprilTagCommand = new AprilTagCommand(m_aprilTagSubsystem);
-    public static LimeLight m_limeLight = new LimeLight(m_limeLightSubsystem);
-    public static LEDcommand m_LEDCommand = new LEDcommand(m_LEDsubsystem);
+    //public static AprilTagCommand m_aprilTagCommand = new AprilTagCommand(m_aprilTagSubsystem);
+    //public static LimeLight m_limeLight = new LimeLight(m_limeLightSubsystem);
+    //public static LEDcommand m_LEDCommand = new LEDcommand(m_LEDsubsystem);
 
     public static CurveDrive m_curveDrive = new CurveDrive(m_driveTrain);
 
-    public static ShootHundred m_shootHundred = new ShootHundred(m_shooter);
-    public static ShootFifty m_shootFifty = new ShootFifty(m_shooter);
-    public static FireServo m_fireServo = new FireServo(m_fire);
-    public static Shooty m_shooty = new Shooty(m_shooter);
+    //public static ShootHundred m_shootHundred = new ShootHundred(m_shooter);
+    //public static ShootFifty m_shootFifty = new ShootFifty(m_shooter);
+    //public static FireServo m_fireServo = new FireServo(m_fire);
+    //public static Shooty m_shooty = new Shooty(m_shooter);
 
     // Controls
     public static XboxController controller = new XboxController(0);
@@ -98,11 +98,11 @@ public class RobotContainer {
          * 
          * b.whileHeld(m_limeLight);
          */
-        m_limeLightSubsystem.setDefaultCommand(RobotContainer.m_limeLight);
-        m_driveTrain.setDefaultCommand(RobotContainer.m_curveDrive);
-        m_fire.setDefaultCommand(RobotContainer.m_fireServo);
-        m_shooter.setDefaultCommand(m_shootHundred);
-        m_LEDsubsystem.setDefaultCommand(m_LEDCommand);
+        //m_limeLightSubsystem.setDefaultCommand(RobotContainer.m_limeLight);
+        //m_driveTrain.setDefaultCommand(RobotContainer.m_curveDrive);
+        //m_fire.setDefaultCommand(RobotContainer.m_fireServo);
+        //m_shooter.setDefaultCommand(m_shootHundred);
+        //m_LEDsubsystem.setDefaultCommand(m_LEDCommand);
     }
 
     /**

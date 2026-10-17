@@ -13,7 +13,7 @@ public class FireServo extends Command {
     /** Creates a new FireServo. */
     public FireServo(Fire fire) {
         // Use addRequirements() here to declare subsystem dependencies.
-        addRequirements(RobotContainer.m_fire);
+        //addRequirements(RobotContainer.m_fire);
     }
 
     // Called when the command is initially scheduled.
@@ -25,10 +25,10 @@ public class FireServo extends Command {
     @Override
     public void execute() {
         if (RobotContainer.controller.getRawButton(7) == true) {
-            RobotContainer.m_fire.fire();
+            //RobotContainer.m_fire.fire();
         }
         if (RobotContainer.controller.getRawButton(8) == true) {
-            RobotContainer.m_fire.reload();
+            //RobotContainer.m_fire.reload();
         }
     }
 
