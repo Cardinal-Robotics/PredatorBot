@@ -4,27 +4,14 @@
 
 package frc.robot;
 
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.POVButton;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.GenericHID;
-
-import frc.robot.subsystems.LimeLightSubsystem;
-import frc.robot.subsystems.AprilTagSubsystem;
+import frc.robot.commands.DriveCommand;
 import frc.robot.subsystems.DriveTrain;
-import frc.robot.subsystems.Shooter;
-import frc.robot.subsystems.Turret;
-import frc.robot.subsystems.Fire;
-import frc.robot.subsystems.LEDsubsystem;
-import frc.robot.commands.AprilTagCommand;
-import frc.robot.commands.ShootHundred;
-import frc.robot.commands.ShootFifty;
-import frc.robot.commands.CurveDrive;
-import frc.robot.commands.FireServo;
-import frc.robot.commands.LEDcommand;
-import frc.robot.commands.LimeLight;
-import frc.robot.commands.Shooty;
 
 /**
  * This class is where the bulk of the robot should be declared. Since
@@ -37,93 +24,25 @@ import frc.robot.commands.Shooty;
  */
 public class RobotContainer {
     // Subsystems
-    public static LimeLightSubsystem m_limeLightSubsystem = new LimeLightSubsystem();
-    public static AprilTagSubsystem m_aprilTagSubsystem = new AprilTagSubsystem();
-    public static DriveTrain m_driveTrain = new DriveTrain();
-    public static Shooter m_shooter = new Shooter();
-    public static Turret m_turret = new Turret();
-    public static Fire m_fire = new Fire();
-    public static LEDsubsystem m_LEDsubsystem = new LEDsubsystem();
-
-    // Commands
-    public static AprilTagCommand m_aprilTagCommand = new AprilTagCommand(m_aprilTagSubsystem);
-    public static LimeLight m_limeLight = new LimeLight(m_limeLightSubsystem);
-    public static LEDcommand m_LEDCommand = new LEDcommand(m_LEDsubsystem);
-
-    public static CurveDrive m_curveDrive = new CurveDrive(m_driveTrain);
-
-    public static ShootHundred m_shootHundred = new ShootHundred(m_shooter);
-    public static ShootFifty m_shootFifty = new ShootFifty(m_shooter);
-    public static FireServo m_fireServo = new FireServo(m_fire);
-    public static Shooty m_shooty = new Shooty(m_shooter);
+    public static DriveTrain driveTrain = new DriveTrain();
 
     // Controls
-    public static XboxController controller = new XboxController(0);
+    public static CommandXboxController controller = new CommandXboxController(0);
 
-    public static POVButton l = new POVButton(controller, 270);
-    public static POVButton r = new POVButton(controller, 90);
-    public static POVButton u = new POVButton(controller, 180);
-    public static POVButton d = new POVButton(controller, 0);
+    // Commands
+    public static DriveCommand driveCommand = new DriveCommand(controller, driveTrain);
 
-    public static JoystickButton lback = new JoystickButton(controller, 9);
-    public static JoystickButton rback = new JoystickButton(controller, 10);
-    public static JoystickButton lb = new JoystickButton(controller, 5);
-    public static JoystickButton rb = new JoystickButton(controller, 6);
-    public static JoystickButton a = new JoystickButton(controller, 1);
-    public static JoystickButton x = new JoystickButton(controller, 3);
-    public static JoystickButton y = new JoystickButton(controller, 4);
-    public static JoystickButton b = new JoystickButton(controller, 2);
-    public static JoystickButton smallLeft = new JoystickButton(controller, 7);
 
-    // PPMecanumControllerCommand autoCommand = new
-    /**
-     * The container for the robot. Contains subsystems, OI devices, and commands.
-     */
-    /**
-     * The container for the robot. Contains subsystems, OI devices, and commands.
-     */
     public RobotContainer() {
         // Configure the button bindings
         configureButtonBindings();
-        /*
-         * rback.whileHeld(m_moveUpDown);
-         * lback.whileHeld(m_moveUpDown);
-         * lb.whileHeld(m_moveLeftRight);
-         * rb.whileHeld(m_moveLeftRight);
-         * smallLeft.whileHeld(m_fireServo);
-         * 
-         * a.whileHeld(m_shooty);
-         * y.whileHeld(m_shootFifty);
-         * x.whileHeld(m_shootHundred);
-         * 
-         * b.whileHeld(m_limeLight);
-         */
-        m_limeLightSubsystem.setDefaultCommand(RobotContainer.m_limeLight);
-        m_driveTrain.setDefaultCommand(RobotContainer.m_curveDrive);
-        m_fire.setDefaultCommand(RobotContainer.m_fireServo);
-        m_shooter.setDefaultCommand(m_shootHundred);
-        m_LEDsubsystem.setDefaultCommand(m_LEDCommand);
+        driveTrain.setDefaultCommand(driveCommand);
     }
 
-    /**
-     * Use this method to define your button->command mappings. Buttons can be
-     * created by
-     * instantiating a {@link GenericHID} or one of its subclasses ({@link
-     * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing
-     * it to a {@link
-     * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
-     */
     private void configureButtonBindings() {
-        // aim.whileTrue(m_aimRepeat);
-        // a.whileTrue(m_shootHundred);
 
     }
 
-    /**
-     * Use this to pass the autonomous command to the main {@link Robot} class.
-     *
-     * @return the command to run in autonomous
-     */
     public Command getAutonomousCommand() {
         // An ExampleCommand will run in autonomous
         return null;
