@@ -22,8 +22,16 @@ public class DriveCommand extends Command {
 
   @Override
   public void execute() {
-    double speed = xboxController.getRightTriggerAxis();
-    double turn = xboxController.getLeftX();
+    // Multipliers make it slower
+
+    // A bit weird but I made it add so if like only one is pressed,
+    // it will go one direction, but if both they fight.
+    double speed = 0.4 * xboxController.getRightTriggerAxis(); // forwards
+    speed += -0.4 * xboxController.getLeftTriggerAxis(); // backwards
+    
+    // Negative because for some reason positive turns the other way.
+    double turn = -0.6 * xboxController.getLeftX();
+
     driveTrain.curveDrive(speed, turn);
   }
 

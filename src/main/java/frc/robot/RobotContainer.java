@@ -11,6 +11,8 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.GenericHID;
 import frc.robot.commands.DriveCommand;
+import frc.robot.commands.WeirdDrive;
+import frc.robot.commands.autos.Square;
 import frc.robot.subsystems.DriveTrain;
 
 /**
@@ -31,16 +33,19 @@ public class RobotContainer {
 
     // Commands
     public static DriveCommand driveCommand = new DriveCommand(controller, driveTrain);
+    public static WeirdDrive weirdDrive = new WeirdDrive(controller, driveTrain);
+    public static Square square = new Square(driveTrain);
 
 
     public RobotContainer() {
         // Configure the button bindings
         configureButtonBindings();
-        driveTrain.setDefaultCommand(driveCommand);
+        //driveTrain.setDefaultCommand(driveCommand);
+        driveTrain.setDefaultCommand(weirdDrive);
     }
 
     private void configureButtonBindings() {
-
+        controller.a().whileTrue(square);
     }
 
     public Command getAutonomousCommand() {
